@@ -41,7 +41,7 @@ TARGET_BOOTLOADER_BOARD_NAME := dragon
 TARGET_RELEASETOOLS_EXTENSIONS := device/google/dragon
 
 USE_OPENGL_RENDERER := true
-NUM_FRAMEBUFFER_SURFACE_BUFFERS := 2
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 BOARD_DISABLE_TRIPLE_BUFFERED_DISPLAY_SURFACES := true
 BOARD_USES_DRM_HWCOMPOSER := true
 BOARD_DRM_HWCOMPOSER_BUFFER_IMPORTER := nvidia-gralloc
@@ -51,6 +51,7 @@ TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 PRESENT_TIME_OFFSET_FROM_VSYNC_NS := 0
 VSYNC_EVENT_PHASE_OFFSET_NS := 7500000
 SF_VSYNC_EVENT_PHASE_OFFSET_NS := 5000000
+TARGET_USES_HWC2 := true
 
 TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3758096384
@@ -72,6 +73,8 @@ TARGET_USES_64_BIT_BINDER := true
 BOARD_WIDEVINE_OEMCRYPTO_LEVEL := 1
 
 #TARGET_SUPPORTS_64_BIT_APPS := true
+
+TARGET_FS_CONFIG_GEN += device/google/dragon/config.fs
 
 # Bluetooth
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/google/dragon/bluetooth
@@ -103,7 +106,6 @@ ART_USE_HSPACE_COMPACT=true
 BOARD_CHARGER_ENABLE_SUSPEND := true
 
 BOARD_SEPOLICY_DIRS += device/google/dragon/sepolicy
-BOARD_SECCOMP_POLICY += device/google/dragon/seccomp
 
 # add firmware update to the updater binary
 TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_dragon
@@ -114,4 +116,11 @@ ifeq ($(SECURE_OS_BUILD),tlk)
   BOARD_SUPPORT_ROLLBACK_PROTECTION := true
 endif
 
-BOARD_HAL_STATIC_LIBRARIES := libdumpstate.dragon libhealthd.dragon
+BOARD_HAL_STATIC_LIBRARIES := libhealthd.dragon
+
+# Testing related defines
+BOARD_PERFSETUP_SCRIPT := platform_testing/scripts/perf-setup/dragon-setup.sh
+
+# Vendor Interface Manifest
+DEVICE_MANIFEST_FILE := device/google/dragon/manifest.xml
+DEVICE_MATRIX_FILE := device/google/dragon/compatibility_matrix.xml
